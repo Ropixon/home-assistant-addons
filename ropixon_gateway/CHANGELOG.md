@@ -1,3 +1,22 @@
+## HA app 0.9.7 — TH10 / TH10P profiles, per-product capabilities, 2026-10-31
+
+- Gateway profiles of the sale variants: TH10 descriptor revision 3 (SHT40
+  temperature, humidity, battery voltage; no probe channel) and TH10P, product
+  0x00010002 revision 1 (with the probe channel). Sensors with this firmware
+  were unknown to 0.9.6: measurements only, no settings.
+- Product profiles state verified capabilities: largest accepted application
+  plaintext, accepted requests by profile/endpoint/schema/type, network
+  settings with an effect, optional features. TH10 (revisions 1–3) and TH10P: 128 B,
+  identification and configuration, check-in/reports/delivery/RX window; no
+  report period, COMMAND or OTA; BUTTON not claimed.
+- Every request is checked against the sensor's own profile before it is
+  queued; refused requests change nothing (new codes `not_supported`,
+  `too_large`, Czech and English). Unknown or unidentified products keep their
+  measurements, DESCRIBE and the network core settings only.
+- tests/test_compatibility.py.
+- Panel: the sensor card shows the full sensor ID next to the model, also for
+  a named sensor (the table keeps the short form).
+
 ## HA app 0.9.6 — sensor table editing, 2026-10-30
 
 - Renaming sensors in the *Paired sensors* table: after one name, a click into
