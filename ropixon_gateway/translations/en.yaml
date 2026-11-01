@@ -21,5 +21,5 @@ configuration:
     name: Time until a sensor is shown offline
     description: 0 = automatic, after three missed check-ins of the sensor. Otherwise a fixed number of seconds.
   start_as_new_gateway:
-    name: Start as a new gateway
-    description: Only when the saved gateway state cannot be read; otherwise it does nothing. The gateway gets a new ID and all sensors must be paired again; the damaged state is kept next to it.
+    name: ⚠ Reset a damaged gateway
+    description: Only if the app does not start because the gateway database is damaged (the log says so). The gateway then starts as a new one and all sensors must be paired again. If the database is fine, this option does nothing and nothing is lost.

@@ -147,7 +147,7 @@ options changes the radio network, so they are safe to change at any time.
 | `serial_port` | `auto` finds the dongle by itself; leave it |
 | `max_sensors` | how many sensors the gateway accepts (up to 256) |
 | `sensor_stale_seconds` | `0` (automatic): offline after three missed check-ins. Or a fixed number of seconds |
-| `start_as_new_gateway` | only for a damaged gateway database, see below. Starts a new gateway; all sensors must be paired again |
+| **⚠ Reset a damaged gateway** (`start_as_new_gateway`) | only if the app does not start because the gateway database is damaged, see below: a new gateway starts and all sensors must be paired again. With a healthy database it does nothing |
 
 The radio network (region, channel, acknowledgement) is not here: it is chosen
 in the panel's wizard and saved in the gateway.
@@ -193,10 +193,18 @@ the sensor's verification, remove the sensor and pair it again.
 
 **The app does not start after a crash and the log mentions a damaged
 database.** Restore the app from a Home Assistant backup. If there is none,
-turn on `start_as_new_gateway` and restart: the damaged file is kept aside and
+turn on **⚠ Reset a damaged gateway** and restart: the damaged file is kept aside and
 a new gateway starts, and all sensors must be paired again.
 
 ## More information
+
+Use a separate MQTT login for the gateway and for other devices. If you share
+the broker with other applications, configure topic permissions to protect
+commands, sensor readings and Home Assistant discovery. A tested Mosquitto
+example and deployment instructions are in the source documentation,
+`docs/gateway/MANAGEMENT_SECURITY.md`. MQTT access by itself does not identify
+which Home Assistant user pressed a button. Remove sensors in the gateway panel,
+where removal asks for confirmation.
 
 The MQTT entities on the gateway and sensor device pages can be used in your
 own dashboards and automations. A technical reference (MQTT topics, dashboard

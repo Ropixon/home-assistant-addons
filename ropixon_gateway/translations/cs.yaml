@@ -21,5 +21,5 @@ configuration:
     name: Čas do označení senzoru jako offline
     description: 0 = automaticky, po třech vynechaných ohlášeních senzoru. Jinak pevný počet sekund.
   start_as_new_gateway:
-    name: Začít jako nová brána
-    description: Jen když uložený stav brány nejde přečíst; jinak nedělá nic. Brána dostane nové ID a všechny senzory je nutné spárovat znovu; poškozený stav zůstane uložený vedle.
+    name: ⚠ Reset poškozené brány
+    description: Jen když se aplikace nespustí, protože databáze brány je poškozená (napíše to protokol). Brána pak začne jako nová a všechny senzory bude nutné znovu spárovat. Když je databáze v pořádku, volba nic nedělá a o nic nepřijdete.

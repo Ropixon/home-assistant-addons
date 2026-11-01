@@ -1,3 +1,27 @@
+## HA app 0.9.10 — start after a power loss, management security, 2026-11-01
+
+- **Fix: after a power loss or a killed app the gateway refused to start**
+  ("the saved gateway state cannot be read ... attempt to write a readonly
+  database") although its database was healthy. A transaction cut off in the
+  middle leaves a hot journal (`gateway.db-journal`); the start check opened
+  the database read-only, so SQLite could not roll it back. The check now
+  opens it read-write (never creating it), SQLite rolls the unfinished write
+  back as designed, and the gateway starts with all its sensors.
+- Sensor removal is confirmed in the management panel only. MQTT removal and
+  legacy manual approval commands are rejected; their retained discovery entries
+  are deleted. Ordinary sensor settings remain available in HA.
+- Opening pairing through MQTT always restores Nearby (RSSI > −40 dBm), even
+  after a Remote selection/window in the panel.
+- The panel rejects disallowed TCP peers before HTTP workers are allocated,
+  caps concurrent connections at 16, limits request reads to 5 seconds and rejects
+  oversized commands before reading their bodies. PC mode binds only loopback;
+  HA mode accepts only the Supervisor ingress proxy.
+- Document broker permissions and ship a Mosquitto ACL example tested against
+  a real broker in CI. No broker configuration is changed automatically.
+- App option *Start as a new gateway* is now *⚠ Reset a damaged gateway*,
+  worded so that it is clear it only acts on a damaged database and then loses
+  all sensors (merged after the 0.9.9 tag).
+
 ## HA app 0.9.9 — pairing range, replacing the network, app options, release tooling, 2026-11-01
 
 - Releasing requires changing the package version and pushing its matching
@@ -20,8 +44,7 @@
 - App options: the radio options of older versions (region, baud, frequency,
   SF, BW, CR, power, delivery) are gone from the schema and ignored when
   saved; the network is created and kept in the panel. Option descriptions
-  corrected (what lowering the sensor limit does; *Start as a new gateway*
-  only acts on a damaged database) and added in English.
+  corrected (what lowering the sensor limit does) and added in English.
 - The app's *Documentation* tab is a new short user guide; the previous
   technical text is kept in the repository as `docs/gateway/HOME_ASSISTANT_REFERENCE.md`.
 
