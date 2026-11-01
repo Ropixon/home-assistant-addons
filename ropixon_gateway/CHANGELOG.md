@@ -1,3 +1,15 @@
+## HA app 0.9.8 — connection state of a sensor, gateway TX power, 2026-10-31
+
+- Panel: the sensor card says when a paired sensor has no session — waiting
+  for it after a gateway restart, connecting, or a failed key exchange (count
+  in a row, how long ago, no answer / verification refused) — instead of
+  looking like a quiet sensor with old values. Czech and English.
+- Gateway TX power: the most the dongle (22 dBm) and both sub-bands allow —
+  22 dBm on the 869.525 MHz pairing channel, 14 dBm in the 25 mW sub-bands —
+  instead of the saved laboratory default (0 dBm, 22 dB weaker than TH10
+  sensors). Set and read back when the dongle is attached or retuned, not per
+  packet; no sensor needs pairing again. Shown in the gateway diagnostics.
+
 ## HA app 0.9.7 — TH10 / TH10P profiles, per-product capabilities, 2026-10-31
 
 - Gateway profiles of the sale variants: TH10 descriptor revision 3 (SHT40

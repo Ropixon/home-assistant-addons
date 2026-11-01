@@ -178,11 +178,11 @@ installation ID using Supervisor `/addons/self/info`; it does not hard-code a
 repository prefix or expose a token in the link.
 
 Use HA device pages for measurements, history, areas, dashboards and automations.
-The duplicate MQTT configuration entities are hidden by default and categorized
-as configuration, while retaining their IDs, command topics and enabled state
-for existing automations and advanced use. Existing user visibility choices in
-HA remain authoritative. If the app cannot resolve its own Supervisor ID, it
-leaves those controls visible rather than advertising an invalid link.
+The MQTT configuration entities remain visible on HA device pages in the
+Configuration category, alongside the guided panel. Their IDs, command topics
+and enabled state stay unchanged for existing automations. Existing user
+visibility choices in HA remain authoritative. If the app cannot resolve its
+own Supervisor ID, it omits the panel link and keeps the HA controls available.
 
 The panel's **← Back to Home Assistant** link returns to the preceding HA page
 when HA supplies a valid frontend history entry. A direct ingress visit returns
@@ -310,11 +310,11 @@ publishes these gateway entities (the table shows their categories with the mana
 
 | Card | Entity | What it does |
 |---|---|---|
-| Configuration (advanced, hidden) | **Pairing 1: Open** | opens the pairing window for the saved duration |
-| Configuration (advanced, hidden) | **Pairing 2: Close** | closes the window early (a timed window also closes by itself) |
+| Configuration | **Pairing 1: Open** | opens the pairing window for the saved duration |
+| Configuration | **Pairing 2: Close** | closes the window early (a timed window also closes by itself) |
 | Diagnostic | **Pairing status** | searching / found / approved / exchanging keys / paired / failed; attributes `remaining_s` (time left, none for *Until closed*), `progress` (20 → 100 %), `found`, `rssi`, `error`, `window_paired` (the sensors paired in this window) |
 | Diagnostic | **Last button press** | the sensor whose button was pressed last (its name, else ID); attributes `id`, `at` |
-| Configuration (advanced, hidden) | **Pairing duration** | `60 s`, `120 s`, `300 s` or `Until closed` (only when the sensors operate on the pairing channel) |
+| Configuration | **Pairing duration** | `60 s`, `120 s`, `300 s` or `Until closed` (only when the sensors operate on the pairing channel) |
 | Diagnostic | **Gateway events** | the latest gateway log line; attribute `events`: the last 15 lines |
 | Diagnostic | **Dongle firmware** | firmware of the attached USB dongle (e.g. `v1.3.0`, from `AT+IDENTIFY`); attributes `hardware`, `uid`, `caps` (`AT+CAPS` tokens), `snr` (true when the firmware reports packet SNR, token `RX_SNR`); unknown while no dongle is attached (app 0.9.2+) |
 
