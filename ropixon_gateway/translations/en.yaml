@@ -1,0 +1,25 @@
+configuration:
+  serial_port:
+    name: USB port · automatic search
+    description: Leave auto; the dongle is found automatically. A specific path is only tried first.
+  max_sensors:
+    name: Maximum number of sensors
+    description: How many sensors the gateway accepts (1–256). Lowering it below the paired count unpairs none; it only refuses new ones.
+  mqtt_host:
+    name: MQTT broker address
+    description: Leave core-mosquitto for the local Mosquitto app.
+  mqtt_port:
+    name: MQTT port
+  mqtt_username:
+    name: MQTT user
+  mqtt_password:
+    name: MQTT password
+  mqtt_tls:
+    name: Encrypted MQTT connection
+    description: Turn on only for a broker with a valid trusted TLS certificate.
+  sensor_stale_seconds:
+    name: Time until a sensor is shown offline
+    description: 0 = automatic, after three missed check-ins of the sensor. Otherwise a fixed number of seconds.
+  start_as_new_gateway:
+    name: Start as a new gateway
+    description: Only when the saved gateway state cannot be read; otherwise it does nothing. The gateway gets a new ID and all sensors must be paired again; the damaged state is kept next to it.
