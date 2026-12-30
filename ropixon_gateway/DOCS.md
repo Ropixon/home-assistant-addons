@@ -173,7 +173,8 @@ the *addon_configs* share accordingly.
 **The panel says *No compatible dongle found*.** Check that the dongle is
 plugged into the Home Assistant computer (not into a USB hub without power),
 then press **Search for the dongle again**. If you unplugged and replugged it,
-the gateway picks it up again by itself within a few seconds.
+or plugged in another dongle instead, the gateway picks it up by itself within
+about ten seconds. With two or more dongles plugged in, choose one in the panel.
 
 **The panel says *Gateway unreachable*.** The app is not running or is
 restarting. Check the app's **Log** tab.

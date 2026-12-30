@@ -1,5 +1,5 @@
 name: Ropixon LoRa Gateway
-version: "0.9.10"
+version: "0.9.12"
 slug: ropixon_gateway
 image: "ghcr.io/ropixon/{arch}-addon-ropixon_gateway"
 description: Experimental LoRa USB gateway with MQTT Discovery

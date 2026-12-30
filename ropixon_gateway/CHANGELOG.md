@@ -1,3 +1,25 @@
+## HA app 0.9.12 — dongle compatibility and recovery, release evidence, 2026-12-30
+
+- Fix release preflight for annotated tags after actions/checkout creates a
+  local lightweight tag. Verify the fetched remote tag commit without replacing
+  the checkout ref. Both tag types and mismatched source commits have real Git
+  regression coverage. Version 0.9.11 was not published; its tag is retained.
+- On dongles advertising GFSK, explicitly select and verify LoRa for both
+  TX and RX before reception starts. A saved GFSK modem previously survived
+  gateway configuration and prevented LoRa communication. Older dongles receive
+  no new modem command.
+- A replacement dongle is taken without *Check the dongle again*: while no
+  dongle is ready, the gateway probes ports that newly appear (once each) and
+  the saved port. The saved dongle wins; else a single compatible one is taken,
+  saved and logged as `DONGLE CHANGED: old -> new`; two or more need a choice.
+  A different dongle on the saved port is now a replacement, not *incompatible*.
+  Ports present before (another serial device) are not probed repeatedly.
+- Archive per-architecture release manifests, exact build inputs, image/base
+  digests and runtime dependency inventories. Execute both images before
+  catalogue publication; preserve verified evidence on the private GitHub release.
+- Release workflow changes are tested with real amd64/ARM64 builds without
+  publishing. Manual publication requires the exact version-tagged source commit.
+
 ## HA app 0.9.10 — start after a power loss, management security, 2026-11-01
 
 - **Fix: after a power loss or a killed app the gateway refused to start**
