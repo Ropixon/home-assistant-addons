@@ -109,6 +109,8 @@ Each card has a settings form:
   *Offline* after three missed check-ins. Longer intervals save battery but
   new settings reach the sensor later.
 
+Intervals are set in whole seconds. **Check in every** can be 30 s to 24 h.
+
 Changed fields are only a draft until you press **Apply changes**. Sensors
 sleep most of the time, so a change is delivered at the sensor's next contact;
 the card shows when the sensor has confirmed it. **Discard changes** drops the

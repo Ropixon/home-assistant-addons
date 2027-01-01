@@ -1,3 +1,24 @@
+## HA app 0.9.13 — pairing again after a failure, interval settings, 2027-01-01
+
+- After a failed pairing, *Start again* works at once instead of only after the
+  pairing window ends; it keeps the Nearby / Remote choice. Starting pairing
+  also drops an unfinished attempt, which blocked the same sensor for up to
+  60 s. A sensor that pairs on its next attempt is shown as paired.
+- A sensor that is paired again no longer shows its last button press from
+  before.
+- The check-in interval can be set from 30 s to 24 h (was 1 s to 24 h) in the
+  panel, HA and MQTT. A shorter interval already confirmed by a sensor stays
+  until changed.
+- A value typed outside the allowed range or step turns the field red and
+  shows the allowed range; it is not saved as a draft, stays until corrected,
+  and Apply changes asks to fix it first. The gateway still checks every value.
+- Pressing Apply changes (or Discard / Factory defaults) right after editing
+  a field no longer gets lost: the button waits until that field's draft is
+  saved, so the change is sent too instead of "changes not sent" remaining.
+- Report intervals are set in whole seconds in the panel and in HA (step 1 s);
+  a fraction of a second, such as 30.001 s, is rejected. The sensor still
+  receives milliseconds.
+
 ## HA app 0.9.12 — dongle compatibility and recovery, release evidence, 2026-12-30
 
 - Fix release preflight for annotated tags after actions/checkout creates a
