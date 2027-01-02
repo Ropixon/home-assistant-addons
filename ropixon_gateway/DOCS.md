@@ -149,10 +149,25 @@ options changes the radio network, so they are safe to change at any time.
 | `serial_port` | `auto` finds the dongle by itself; leave it |
 | `max_sensors` | how many sensors the gateway accepts (up to 256) |
 | `sensor_stale_seconds` | `0` (automatic): offline after three missed check-ins. Or a fixed number of seconds |
+| `compare_second_dongle` | reception test with a second dongle, see below; off for normal use |
 | **⚠ Reset a damaged gateway** (`start_as_new_gateway`) | only if the app does not start because the gateway database is damaged, see below: a new gateway starts and all sensors must be paired again. With a healthy database it does nothing |
 
 The radio network (region, channel, acknowledgement) is not here: it is chosen
 in the panel's wizard and saved in the gateway.
+
+### Reception test with a second dongle
+
+Shows whether a second dongle would hear the sensors better. The gateway keeps
+running on the first dongle; the second one only listens and never transmits.
+
+1. Plug in the second dongle, turn on `compare_second_dongle` and restart the app.
+2. Open the panel and choose **Dongle comparison**.
+
+For every paired sensor the page shows the average RSSI and SNR of both dongles,
+how many packets each of them received and how many only one of them heard. The
+packets heard only by the second dongle are its real benefit; a small RSSI
+difference can come from the dongles themselves. After moving an antenna choose
+**Start again**. The counts are also cleared when the app restarts.
 
 ## Your data, backups and reinstalling
 

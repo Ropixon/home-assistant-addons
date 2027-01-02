@@ -20,6 +20,9 @@ configuration:
   sensor_stale_seconds:
     name: Čas do označení senzoru jako offline
     description: 0 = automaticky, po třech vynechaných ohlášeních senzoru. Jinak pevný počet sekund.
+  compare_second_dongle:
+    name: Zkouška příjmu s druhým donglem
+    description: Druhý dongle jen poslouchá a nic nevysílá. Panel pak ukáže, jak dobře každý z nich slyší jednotlivá čidla. Pro běžný provoz nechte vypnuté.
   start_as_new_gateway:
     name: ⚠ Reset poškozené brány
     description: Jen když se aplikace nespustí, protože databáze brány je poškozená (napíše to protokol). Brána pak začne jako nová a všechny senzory bude nutné znovu spárovat. Když je databáze v pořádku, volba nic nedělá a o nic nepřijdete.

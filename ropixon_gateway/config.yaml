@@ -1,5 +1,5 @@
 name: Ropixon LoRa Gateway
-version: "0.9.13"
+version: "0.9.14"
 slug: ropixon_gateway
 image: "ghcr.io/ropixon/{arch}-addon-ropixon_gateway"
 description: Experimental LoRa USB gateway with MQTT Discovery
@@ -26,6 +26,7 @@ options:
   mqtt_password: ""
   mqtt_tls: false
   sensor_stale_seconds: 0
+  compare_second_dongle: false
   start_as_new_gateway: false
 schema:
   # The radio network (region, channel, delivery) is created in the panel and
@@ -38,4 +39,5 @@ schema:
   mqtt_password: password
   mqtt_tls: bool
   sensor_stale_seconds: int(0,604800)
+  compare_second_dongle: bool
   start_as_new_gateway: bool

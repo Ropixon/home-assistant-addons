@@ -1,3 +1,12 @@
+## HA app 0.9.14 — reception test with a second dongle, 2027-01-02
+
+- Reception test with a second dongle (option `compare_second_dongle`, off by
+  default): it only listens, and the panel page *Dongle comparison* shows how
+  well each dongle hears every paired sensor.
+- After a sensor is paired, the panel keeps *Sensor paired* until the pairing
+  window ends and says how long another sensor can be added. It used to return
+  to *Waiting for the sensor* after 15 s, as if pairing had not worked.
+
 ## HA app 0.9.13 — pairing again after a failure, interval settings, 2027-01-01
 
 - After a failed pairing, *Start again* works at once instead of only after the

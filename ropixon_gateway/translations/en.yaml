@@ -20,6 +20,9 @@ configuration:
   sensor_stale_seconds:
     name: Time until a sensor is shown offline
     description: 0 = automatic, after three missed check-ins of the sensor. Otherwise a fixed number of seconds.
+  compare_second_dongle:
+    name: Reception test with a second dongle
+    description: The second dongle only listens and never transmits. The panel then shows how well each of them hears every sensor. Leave it off for normal use.
   start_as_new_gateway:
     name: ⚠ Reset a damaged gateway
     description: Only if the app does not start because the gateway database is damaged (the log says so). The gateway then starts as a new one and all sensors must be paired again. If the database is fine, this option does nothing and nothing is lost.
