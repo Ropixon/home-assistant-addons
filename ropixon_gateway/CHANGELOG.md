@@ -1,3 +1,8 @@
+## HA app 0.9.15 — dongle comparison: no false misses, 2027-01-02
+
+- Dongle comparison: a sensor connecting to the gateway again no longer adds a
+  packet to *Only dongle 2* that dongle 1 received as well.
+
 ## HA app 0.9.14 — reception test with a second dongle, 2027-01-02
 
 - Reception test with a second dongle (option `compare_second_dongle`, off by
